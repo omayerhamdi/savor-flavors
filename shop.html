@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop the pantry — Savor</title>
+  <meta name="description" content="Browse olive oil, spices, salt, tea, coffee, honey and pasta from eight small producers.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:title" content="Shop the pantry — Savor">
+  <meta property="og:description" content="Browse olive oil, spices, salt, tea, coffee, honey and pasta from eight small producers.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="index.html" aria-label="Savor, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5" fill="#a84b29"/><path d="M7 15.5h18a9 9 0 0 1-18 0z" fill="#fbf8f2"/><path d="M16.5 13.5c-.3-4 1.6-7 5.5-8.2.4 4-1.6 7-5.5 8.2z" fill="#fbf8f2"/><path d="M16.5 13.5c-1-1.8-2.6-2.8-4.6-3" stroke="#fbf8f2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>Savor</span></a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="shop.html" aria-current="page">Shop</a></li>
+          <li><a href="producers.html">Producers</a></li>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="shop.html?focus=1" aria-label="Search products"><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-magnifying-glass"></use></svg></a>
+        <a class="icon-btn" href="cart.html" data-cart-link aria-label="Bag"><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-handbag"></use></svg><span class="cart-count" data-cart-count aria-hidden="true"></span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-list"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <header class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol role="list"><li><a href="index.html">Home</a></li><li aria-current="page">Shop</li></ol></nav>
+        <h1>The pantry</h1>
+        <p class="lede">Sixteen things from eight producers. Filter by shelf, or search for a flavour.</p>
+      </div>
+    </header>
+    <section class="wrap" aria-label="Products">
+      <div class="toolbar">
+        <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+        <div class="toolbar__row">
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="toolbar__controls">
+            <form class="search-field" id="search-form" role="search">
+              <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#i-magnifying-glass"></use></svg>
+              <label class="visually-hidden" for="search">Search products</label>
+              <input class="input" id="search" type="search" placeholder="Search honey, Greece, smoky…" autocomplete="off">
+            </form>
+            <label class="visually-hidden" for="sort">Sort by</label>
+            <select class="select" id="sort">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="producer-banner" id="producer-banner" hidden></div>
+      </div>
+      <div class="product-grid" id="product-grid" style="padding-bottom:var(--space-xl)"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div id="empty-art"></div>
+        <h2>Nothing matches that yet</h2>
+        <p class="muted">Try a broader word, or clear the filters.</p>
+        <button class="btn btn--ghost" type="button" data-reset>Clear filters</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5" fill="#a84b29"/><path d="M7 15.5h18a9 9 0 0 1-18 0z" fill="#fbf8f2"/><path d="M16.5 13.5c-.3-4 1.6-7 5.5-8.2.4 4-1.6 7-5.5 8.2z" fill="#fbf8f2"/><path d="M16.5 13.5c-1-1.8-2.6-2.8-4.6-3" stroke="#fbf8f2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>Savor</span></a>
+          <p>A small pantry of oils, spices, teas and honey, bought directly from the people who grow and make them.</p>
+        </div>
+        <nav aria-labelledby="f-shop">
+          <h2 id="f-shop">Shop</h2>
+          <ul role="list">
+            <li><a href="shop.html">All products</a></li>
+            <li><a href="shop.html?category=oils">Oils &amp; vinegars</a></li>
+            <li><a href="shop.html?category=spices">Spices &amp; salts</a></li>
+            <li><a href="shop.html?category=tea-coffee">Tea &amp; coffee</a></li>
+            <li><a href="shop.html?category=honey">Honey &amp; preserves</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-about">
+          <h2 id="f-about">Savor</h2>
+          <ul role="list">
+            <li><a href="producers.html">Producers</a></li>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#credits">Photo credits</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-help">
+          <h2 id="f-help">Help</h2>
+          <ul role="list">
+            <li><a href="help.html#delivery">Delivery</a></li>
+            <li><a href="help.html#returns">Returns</a></li>
+            <li><a href="help.html#contact">Contact us</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Savor. A design study: the producers and products are fictional and nothing here is for sale.</p>
+        <p><a href="#main">Back to top ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

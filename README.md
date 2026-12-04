@@ -1,25 +1,47 @@
-# Savor Flavors - Explore Culinary Delights from Around the World
+# Savor — a small global pantry
 
-Welcome to Savor Flavors, your premier online destination for the finest food and beverages sourced from around the globe. At Savor, we take pride in curating a diverse selection of culinary delights from renowned brands and producers, offering you an exquisite and unique gastronomic experience.
+A static, dependency-free storefront design study: olive oil, saffron, tea, honey and spices
+from eight (fictional) producers, each traced back to a named farm.
 
-## Project Overview
+No framework, no build step, no backend. Plain HTML, CSS and ES modules.
 
-[Savor Flavors Website](https://salvor.netlify.app/)
+## Pages
 
-## Features
+| Page | File | Notes |
+| --- | --- | --- |
+| Home | `index.html` | Hero, promises, categories, bestsellers, sourcing story, featured producer, newsletter |
+| Shop | `shop.html` | Category chips, search, sort; state kept in the URL (`?category=`, `?producer=`, `?q=`, `?sort=`) |
+| Product | `product.html?p=<id>` | Packshot, facts, quantity, add to bag, accordion, related products |
+| Producers | `producers.html` | Producer cards linking to filtered shop |
+| Our story | `about.html` | Why, numbers, process, photo credits |
+| Help | `help.html` | FAQ and a contact form (client-side validation only) |
+| Bag | `cart.html` | Cart stored in `localStorage`; checkout opens a "demo store" dialog |
+| 404 | `404.html` | |
 
-- **Global Selection**: Explore a curated collection of food and beverages from various corners of the world.
-- **Renowned Brands**: Discover products from renowned brands and trusted producers.
-- **User-Friendly Interface**: Enjoy a seamless and intuitive browsing experience on our website.
-- **Diverse Culinary Offerings**: From snacks to beverages, our selection caters to a wide range of tastes and preferences.
+## Structure
 
-## How to Explore
+```
+css/style.css        design tokens + all components
+js/data.js           categories, producers, products
+js/art.js            SVG packshot / seal / empty-state illustrations
+js/app.js            header, cart, shop filters, product page, forms
+assets/fonts/        Cormorant Garamond + DM Sans (self-hosted woff2)
+assets/icons/        Phosphor (light) icon sprite
+assets/img/          Unsplash photos, WebP at 640/1200 px
+```
 
-1. Visit the [Savor Flavors Website](https://salvor.netlify.app/).
-2. Browse through our diverse collection of culinary delights.
-3. Select your favorite items and add them to your cart.
-4. Experience the convenience of online shopping for premium global food and beverages.
+To add a product, add an entry to `PRODUCTS` in `js/data.js`. The illustration is drawn
+from its `shape` and `colors`.
 
-Savor the world's flavors at your fingertips with Savor Flavors!
+## Run locally
 
-Enjoy your gastronomic journey! 🌍🍽️
+ES modules need a server (opening the file directly won't work):
+
+```bash
+python3 -m http.server 4321
+```
+
+## Credits
+
+Photos from [Unsplash](https://unsplash.com/license) (listed on the Our story page).
+Icons from [Phosphor](https://phosphoricons.com). Producers and products are fictional.
